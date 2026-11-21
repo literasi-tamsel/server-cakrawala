@@ -49,7 +49,7 @@ class FirebaseLoginTest extends TestCase
         $this->assertDatabaseCount('users', 1);
     }
 
-    public function test_firebase_login_does_not_link_an_existing_account_by_email(): void
+    public function test_verified_firebase_email_automatically_links_an_existing_local_account(): void
     {
         $this->mockVerifier();
         $user = User::factory()->create([
@@ -58,15 +58,8 @@ class FirebaseLoginTest extends TestCase
         ]);
 
         $this->postJson('/api/auth/firebase-login', ['id_token' => 'firebase-id-token'])
-            ->assertConflict()
-            ->assertJsonPath('code', 'account_link_required');
-
-        $this->assertNull($user->fresh()->firebase_uid);
-
-        $this->postJson('/api/auth/firebase-login', [
-            'id_token' => 'firebase-id-token',
-            'existing_account_password' => 'old-account-password',
-        ])->assertOk()->assertJsonPath('user.id', $user->id);
+            ->assertOk()
+            ->assertJsonPath('user.id', $user->id);
 
         $this->assertDatabaseHas('users', [
             'id' => $user->id,

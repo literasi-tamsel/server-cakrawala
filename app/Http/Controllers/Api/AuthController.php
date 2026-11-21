@@ -32,6 +32,7 @@ class AuthController extends Controller
 
         $firebaseUid = $claims['sub'];
         $email = mb_strtolower($claims['email']);
+        $emailVerified = ($claims['email_verified'] ?? false) === true;
         $firebaseClaims = is_array($claims['firebase'] ?? null) ? $claims['firebase'] : [];
         $provider = is_string($firebaseClaims['sign_in_provider'] ?? null)
             ? mb_substr($firebaseClaims['sign_in_provider'], 0, 32)
@@ -39,7 +40,7 @@ class AuthController extends Controller
         $name = is_string($claims['name'] ?? null) ? mb_substr($claims['name'], 0, 255) : str($email)->before('@')->toString();
         $avatar = is_string($claims['picture'] ?? null) ? $claims['picture'] : null;
 
-        $result = DB::transaction(function () use ($firebaseUid, $email, $provider, $name, $avatar, $claims, $validated): array {
+        $result = DB::transaction(function () use ($firebaseUid, $email, $provider, $name, $avatar, $emailVerified, $validated): array {
             $user = User::query()->where('firebase_uid', $firebaseUid)->lockForUpdate()->first();
 
             if ($user) {
@@ -53,7 +54,7 @@ class AuthController extends Controller
                     'name' => $name,
                     'avatar' => $avatar ?? $user->avatar,
                     'firebase_provider' => $provider,
-                    'email_verified_at' => ($claims['email_verified'] ?? false) === true ? ($user->email_verified_at ?? now()) : $user->email_verified_at,
+                    'email_verified_at' => $emailVerified ? ($user->email_verified_at ?? now()) : $user->email_verified_at,
                 ])->save();
 
                 return ['user' => $user];
@@ -61,22 +62,23 @@ class AuthController extends Controller
 
             $emailOwner = User::query()->whereRaw('LOWER(email) = ?', [$email])->lockForUpdate()->first();
             if ($emailOwner) {
-                if (is_string($emailOwner->password)
+                $passwordMatches = is_string($emailOwner->password)
                     && isset($validated['existing_account_password'])
-                    && Hash::check($validated['existing_account_password'], $emailOwner->password)
-                    && ($emailOwner->firebase_uid === null || $emailOwner->firebase_uid === $firebaseUid)) {
-                    $emailOwner->forceFill([
-                        'firebase_uid' => $firebaseUid,
-                        'firebase_provider' => $provider,
-                        'name' => $name,
-                        'avatar' => $avatar ?? $emailOwner->avatar,
-                        'email_verified_at' => ($claims['email_verified'] ?? false) === true ? ($emailOwner->email_verified_at ?? now()) : $emailOwner->email_verified_at,
-                    ])->save();
+                    && Hash::check($validated['existing_account_password'], $emailOwner->password);
 
-                    return ['user' => $emailOwner];
+                if (! $emailVerified && ! $passwordMatches) {
+                    return ['verification_required' => true];
                 }
 
-                return ['conflict' => true];
+                $emailOwner->forceFill([
+                    'firebase_uid' => $firebaseUid,
+                    'firebase_provider' => $provider,
+                    'name' => $name,
+                    'avatar' => $avatar ?? $emailOwner->avatar,
+                    'email_verified_at' => $emailVerified ? ($emailOwner->email_verified_at ?? now()) : $emailOwner->email_verified_at,
+                ])->save();
+
+                return ['user' => $emailOwner];
             }
 
             $user = User::create([
@@ -93,11 +95,19 @@ class AuthController extends Controller
             return ['user' => $user];
         });
 
+        if ($result['verification_required'] ?? false) {
+            return response()->json([
+                'status' => 'error',
+                'code' => 'email_verification_required',
+                'message' => 'Verifikasi email Firebase Anda terlebih dahulu, lalu coba masuk kembali.',
+            ], 403);
+        }
+
         if ($result['conflict'] ?? false) {
             return response()->json([
                 'status' => 'error',
-                'code' => 'account_link_required',
-                'message' => 'Email ini sudah terdaftar pada akun lama. Masuk ke akun lama dan gunakan alur pengaitan akun untuk menghubungkan Firebase.',
+                'code' => 'account_link_conflict',
+                'message' => 'Email Firebase ini sudah tertaut ke akun lain. Hubungi administrator untuk bantuan.',
             ], 409);
         }
 
