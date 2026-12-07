@@ -122,14 +122,11 @@
         </div>
 
         <!-- Pagination -->
-        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span class="text-xs text-[#64748B]">
-                Menampilkan {{ $articles->count() }} dari {{ $articles->total() }} artikel
-            </span>
-            <div>
+        @if($articles->hasPages())
+            <div class="pt-4 border-t border-slate-100">
                 {{ $articles->links('vendor.pagination.custom') }}
             </div>
-        </div>
+        @endif
     </div>
 </div>
 @endsection

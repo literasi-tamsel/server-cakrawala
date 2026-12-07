@@ -141,15 +141,12 @@
             </table>
         </div>
 
-        <!-- Footer Card: Paginasi Sederhana -->
-        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span class="text-xs text-[#64748B]">
-                Menampilkan {{ $books->count() }} dari {{ $books->total() }} koleksi buku
-            </span>
-            <div>
+        <!-- Footer Card: Paginasi -->
+        @if($books->hasPages())
+            <div class="pt-4 border-t border-slate-100">
                 {{ $books->links('vendor.pagination.custom') }}
             </div>
-        </div>
+        @endif
     </div>
 </div>
 @endsection

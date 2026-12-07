@@ -21,7 +21,7 @@ class ReviewController extends Controller
             $query->where('rating', $request->query('rating'));
         }
 
-        $reviews = $query->latest('id')->paginate(15)->withQueryString();
+        $reviews = $query->latest('id')->paginate(8)->withQueryString();
 
         return view('admin.reviews.index', compact('reviews'));
     }

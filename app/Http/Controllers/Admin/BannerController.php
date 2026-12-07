@@ -17,7 +17,7 @@ class BannerController extends Controller
      */
     public function index(): View
     {
-        $banners = Banner::orderBy('order', 'asc')->paginate(10);
+        $banners = Banner::orderBy('order', 'asc')->paginate(5);
 
         return view('admin.banners.index', compact('banners'));
     }

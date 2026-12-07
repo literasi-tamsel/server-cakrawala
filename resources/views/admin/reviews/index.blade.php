@@ -133,14 +133,11 @@
         </div>
 
         <!-- Paginasi -->
-        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span class="text-xs text-[#64748B]">
-                {{ $reviews->total() }} ulasan
-            </span>
-            <div>
+        @if($reviews->hasPages())
+            <div class="pt-4 border-t border-slate-100">
                 {{ $reviews->links('vendor.pagination.custom') }}
             </div>
-        </div>
+        @endif
     </div>
 
     <!-- Modal Balas Ulasan Sederhana -->

@@ -31,7 +31,7 @@ class ArticleController extends Controller
             });
         }
 
-        $articles = $query->latest('published_at')->paginate(10)->withQueryString();
+        $articles = $query->latest('published_at')->paginate(8)->withQueryString();
 
         return view('admin.articles.index', compact('articles'));
     }

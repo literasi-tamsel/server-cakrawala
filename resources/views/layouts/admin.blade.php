@@ -86,6 +86,14 @@
             transition: all 0.2s ease;
         }
 
+        @media (min-width: 1024px) {
+            .sidebar-sticky {
+                position: sticky;
+                top: 0;
+                height: calc(100vh / var(--page-scale));
+            }
+        }
+
         @media (max-width: 768px) {
             :root {
                 --page-gutter: 16px;
@@ -119,8 +127,8 @@
     }
 }">
     <div class="min-h-full flex flex-col lg:flex-row">
-        <!-- Sidebar Navigation: Bersih & Penomoran Halaman -->
-        <aside class="w-full lg:w-64 bg-white text-[#1E293B] flex flex-col justify-between shrink-0 border-r border-[#E2E8F0] z-20">
+        <!-- Sidebar Navigation -->
+        <aside class="w-full lg:w-64 sidebar-sticky bg-white text-[#1E293B] flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-[#E2E8F0] z-20">
             <div>
                 <!-- Header Sidebar: Logo Teks Bersih Tanpa Background Sesuai Permintaan -->
                 <div class="px-6 py-5 border-b border-[#E2E8F0]/80 flex items-center justify-start">

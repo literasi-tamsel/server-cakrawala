@@ -32,7 +32,7 @@ class UserController extends Controller
             $query->where('role', $request->query('role'));
         }
 
-        $users = $query->latest('id')->paginate(15)->withQueryString();
+        $users = $query->latest('id')->paginate(10)->withQueryString();
 
         return view('admin.users.index', compact('users'));
     }
