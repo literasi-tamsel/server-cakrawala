@@ -7,20 +7,15 @@
 <div class="space-y-6">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <p class="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">MANAJEMEN KONTEN</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Pemantauan Anggota & Aktivitas Baca</h1>
-            <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Pantau keanggotaan pembaca, aktivitas rak bacaan, dan progres membaca anggota komunitas.</p>
-        </div>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Pemantauan Anggota & Aktivitas Baca</h1>
         
-        <span class="text-xs text-[#64748B] font-medium px-4 py-2 bg-white rounded-xl border border-[#E2E8F0] shadow-2xs self-start sm:self-auto">
+        <span class="text-xs text-[#64748B] font-medium px-3 py-1.5 bg-white rounded-lg border border-slate-200 self-start sm:self-auto">
             Total: <span class="font-bold text-[#1E293B]">{{ $users->total() }}</span> Akun
         </span>
     </div>
 
     <!-- Card Container -->
-    <div class="card-system p-6 sm:p-7 space-y-5">
-        <h2 class="text-base font-bold text-[#1E293B]">Daftar akun anggota komunitas</h2>
+    <div class="card-system p-5 sm:p-6 space-y-4">
 
         <!-- Search Bar & Filter -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4">

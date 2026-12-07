@@ -7,10 +7,9 @@
 <div class="space-y-6">
     <!-- Header -->
     <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Edit Informasi Buku</h1>
-        <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Perbarui data buku bacaan atau ganti sampul/file PDF.</p>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Edit Buku</h1>
         
-        <div class="mt-3">
+        <div class="mt-2">
             <a href="{{ route('admin.books.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] hover:text-[#1A43BF] transition">
                 <span class="material-symbols-rounded text-sm">arrow_back</span> Kembali ke Daftar Buku
             </a>
@@ -84,7 +83,7 @@
             <!-- 5. Sampul Buku -->
             <div>
                 <label class="block text-xs font-bold text-[#1E293B] mb-2">Sampul Buku</label>
-                <div class="bg-[#F0F4FA] border border-[#CBD5E1] rounded-2xl p-6">
+                <div class="bg-[#F0F4FA] border border-[#CBD5E1] rounded-lg p-5">
                     <div class="flex flex-col sm:flex-row items-center gap-5">
                         @if($book->cover_url)
                             <div class="relative shrink-0">

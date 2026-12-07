@@ -7,40 +7,32 @@
 <div class="space-y-6">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <p class="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">PUBLIKASI & KABAR</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Kelola Artikel</h1>
-            <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Kelola penulisan artikel, berita kegiatan, dan agenda komunitas literasi.</p>
-        </div>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Kelola Artikel</h1>
         
-        <a href="{{ route('admin.articles.create') }}" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-[#1A43BF] hover:bg-[#15379e] text-white text-xs font-bold transition shadow-xs cursor-pointer self-start sm:self-auto">
-            <span class="material-symbols-rounded text-lg">add</span>
+        <a href="{{ route('admin.articles.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1A43BF] hover:bg-[#15379e] text-white text-xs font-semibold transition cursor-pointer self-start sm:self-auto">
+            <span class="material-symbols-rounded text-base">add</span>
             <span>Tambah Artikel</span>
         </a>
     </div>
 
     <!-- Card Container -->
-    <div class="card-system p-6 sm:p-7 space-y-5">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <h2 class="text-base font-bold text-[#1E293B]">Daftar Artikel & Berita</h2>
+    <div class="card-system p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Search Bar -->
+            <form method="GET" action="{{ route('admin.articles.index') }}" class="relative w-full sm:w-80">
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul artikel atau berita..."
+                       class="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-xs text-[#1E293B] placeholder-slate-400 focus:outline-none focus:border-[#1A43BF] focus:ring-2 focus:ring-[#1A43BF]/20 transition bg-white font-medium">
+                <span class="material-symbols-rounded text-slate-400 absolute left-3 top-2 text-base">search</span>
+                @if(request()->filled('q'))
+                    <a href="{{ route('admin.articles.index') }}" class="absolute right-3 top-2 text-slate-400 hover:text-slate-600">
+                        <span class="material-symbols-rounded text-sm">close</span>
+                    </a>
+                @endif
+            </form>
 
             <span class="text-xs text-[#64748B] font-medium self-end sm:self-center">
                 Total: <strong class="text-[#1E293B]">{{ $articles->total() }}</strong> artikel
             </span>
-        </div>
-
-        <!-- Search Bar -->
-        <div class="pt-1">
-            <form method="GET" action="{{ route('admin.articles.index') }}" class="relative w-full sm:w-96">
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul artikel atau berita..."
-                       class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] text-xs text-[#1E293B] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1A43BF] focus:border-transparent transition bg-white font-medium">
-                <span class="material-symbols-rounded text-slate-400 absolute left-3.5 top-2.5 text-lg">search</span>
-                @if(request()->filled('q'))
-                    <a href="{{ route('admin.articles.index') }}" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
-                        <span class="material-symbols-rounded text-base">close</span>
-                    </a>
-                @endif
-            </form>
         </div>
 
         <!-- Tabel Artikel Sederhana: SAMPUL, JUDUL ARTIKEL, PENULIS, TANGGAL, AKSI -->
@@ -116,8 +108,12 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center py-10 text-[#64748B]">
-                                Belum ada artikel yang dibuat. Klik tombol <strong>+ Tambah Artikel</strong> untuk menulis berita baru.
+                            <td colspan="5" class="text-center py-6 text-[#64748B]">
+                                <p class="text-xs mb-2.5">Belum ada artikel yang dibuat.</p>
+                                <a href="{{ route('admin.articles.create') }}" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#1A43BF] hover:bg-slate-50 transition">
+                                    <span class="material-symbols-rounded text-sm">add</span>
+                                    <span>Tambah Artikel</span>
+                                </a>
                             </td>
                         </tr>
                     @endforelse

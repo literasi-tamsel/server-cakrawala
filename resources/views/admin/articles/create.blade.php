@@ -7,10 +7,9 @@
 <div class="space-y-6">
     <!-- Header -->
     <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Tambah Artikel Baru</h1>
-        <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Tulis berita kegiatan literasi atau wawasan bacaan untuk aplikasi mobile.</p>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Tambah Artikel</h1>
         
-        <div class="mt-3">
+        <div class="mt-2">
             <a href="{{ route('admin.articles.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] hover:text-[#1A43BF] transition">
                 <span class="material-symbols-rounded text-sm">arrow_back</span> Kembali ke Daftar Artikel
             </a>
@@ -47,7 +46,7 @@
             <!-- 3. Sampul Gambar -->
             <div>
                 <label class="block text-xs font-bold text-[#1E293B] mb-2">Sampul Gambar Berita</label>
-                <div class="bg-[#F0F4FA] border border-[#CBD5E1] rounded-2xl p-6 text-center">
+                <div class="bg-[#F0F4FA] border border-[#CBD5E1] rounded-lg p-5 text-center">
                     <div class="flex flex-col items-center justify-center space-y-1">
                         <span class="material-symbols-rounded text-3xl text-slate-400 mb-1">add_photo_alternate</span>
                         <p class="text-xs font-bold text-[#1E293B]">Pilih Foto Sampul Berita</p>

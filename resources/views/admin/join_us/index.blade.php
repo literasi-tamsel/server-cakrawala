@@ -7,11 +7,7 @@
 <div class="space-y-6" x-data="{ currentTab: 'members' }">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <p class="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">MANAJEMEN KONTEN</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Kelola Join Us & Keanggotaan</h1>
-            <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Verifikasi pendaftaran anggota komunitas literasi remaja dan kelola minat kategori baca.</p>
-        </div>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Kelola Join Us & Keanggotaan</h1>
         
         <!-- Tab Navigation Buttons -->
         <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-[#E2E8F0] text-xs font-semibold self-start sm:self-auto">

@@ -7,22 +7,17 @@
 <div class="space-y-6">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <p class="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">PROMOSI & EVENT</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Kelola Banner Slide HP</h1>
-            <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Upload gambar poster dan banner promosi yang tampil pada slide atas layar utama aplikasi HP.</p>
-        </div>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Kelola Banner</h1>
         
-        <span class="text-xs text-[#64748B] font-medium px-4 py-2 bg-white rounded-xl border border-[#E2E8F0] shadow-2xs self-start sm:self-auto">
+        <span class="text-xs text-[#64748B] font-medium px-3 py-1.5 bg-white rounded-lg border border-slate-200 self-start sm:self-auto">
             Total: <strong class="text-[#1E293B]">{{ $banners->total() }}</strong> banner
         </span>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Formulir Upload Banner Sederhana -->
-        <div class="card-system p-6 sm:p-7 h-fit">
-            <h2 class="text-base font-bold text-[#1E293B] mb-1">Upload Banner Baru</h2>
-            <p class="text-xs text-[#64748B] mb-5">Tambahkan poster promosi kemitraan atau acara komunitas.</p>
+        <div class="card-system p-5 sm:p-6 h-fit">
+            <h2 class="text-sm font-semibold text-[#1E293B] mb-4">Upload Banner Baru</h2>
 
             <form action="{{ route('admin.banners.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
@@ -117,8 +112,8 @@
                     </div>
                 </div>
             @empty
-                <div class="card-system p-10 text-center text-[#64748B] text-xs">
-                    Belum ada banner promo yang diunggah. Silakan gunakan formulir di samping untuk menambahkan banner pertama.
+                <div class="card-system p-6 text-center text-[#64748B] text-xs">
+                    Belum ada banner promo yang diunggah.
                 </div>
             @endforelse
 

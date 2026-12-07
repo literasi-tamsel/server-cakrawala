@@ -20,19 +20,15 @@
 }">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <p class="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">INTERAKSI PEMBACA</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Kelola Ulasan & Rating</h1>
-            <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Lihat testimoni dan tanggapi ulasan rating bintang dari para pembaca buku.</p>
-        </div>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Kelola Ulasan</h1>
         
-        <span class="text-xs text-[#64748B] font-medium px-4 py-2 bg-white rounded-xl border border-[#E2E8F0] shadow-2xs self-start sm:self-auto">
-            Total: <strong class="text-[#1E293B]">{{ $reviews->total() }}</strong> ulasan pembaca
+        <span class="text-xs text-[#64748B] font-medium px-3 py-1.5 bg-white rounded-lg border border-slate-200 self-start sm:self-auto">
+            Total: <strong class="text-[#1E293B]">{{ $reviews->total() }}</strong> ulasan
         </span>
     </div>
 
     <!-- Card Container -->
-    <div class="card-system p-6 sm:p-7 space-y-5">
+    <div class="card-system p-5 sm:p-6 space-y-4">
         <!-- Filter Bar Sederhana -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
             <form method="GET" action="{{ route('admin.reviews.index') }}" class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
@@ -127,7 +123,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center py-10 text-[#64748B]">
+                            <td colspan="6" class="text-center py-6 text-xs text-[#64748B]">
                                 Belum ada ulasan atau rating dari pembaca.
                             </td>
                         </tr>
@@ -154,7 +150,7 @@
         <div class="flex items-center justify-center min-h-screen px-4 text-center">
             <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity" @click="replyModalOpen = false"></div>
             
-            <div class="inline-block bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:max-w-md w-full border border-[#E2E8F0] p-6 relative z-10">
+            <div class="inline-block bg-white rounded-xl text-left overflow-hidden shadow-lg transform transition-all sm:max-w-md w-full border border-[#E2E8F0] p-6 relative z-10">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <h3 class="text-base font-bold text-[#1E293B]">Balas Ulasan Pembaca</h3>
                     <button type="button" @click="replyModalOpen = false" class="text-slate-400 hover:text-slate-600 flex items-center justify-center">

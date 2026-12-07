@@ -7,11 +7,9 @@
 <div class="space-y-6">
     <!-- Header Section -->
     <div>
-        <p class="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">MANAJEMEN KONTEN</p>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Detail Aktivitas: {{ $user->name }}</h1>
-        <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Rincian status keanggotaan, koleksi rak bacaan, dan catatan bookmark pengguna.</p>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Detail Aktivitas: {{ $user->name }}</h1>
         
-        <div class="mt-3">
+        <div class="mt-2">
             <a href="{{ route('admin.join-us.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] hover:text-[#1A43BF] transition">
                 <span class="material-symbols-rounded text-sm">arrow_back</span>
                 <span>Kembali ke Daftar Anggota</span>
@@ -21,7 +19,7 @@
 
     <!-- User Overview Card -->
     <div class="card-system p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6">
-        <div class="w-14 h-14 rounded-2xl bg-[#EBF3FF] text-[#1A43BF] font-bold text-xl flex items-center justify-center shrink-0">
+        <div class="w-14 h-14 rounded-lg bg-[#EBF3FF] text-[#1A43BF] font-bold text-xl flex items-center justify-center shrink-0">
             {{ strtoupper(substr($user->name, 0, 1)) }}
         </div>
         <div class="flex-1 text-center sm:text-left">

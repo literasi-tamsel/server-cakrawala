@@ -7,22 +7,17 @@
 <div class="space-y-6">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <p class="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">MANAJEMEN KONTEN</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Kategori & Label Minat Baca</h1>
-            <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Kelola kategori koleksi, genre buku, dan label filter minat baca komunitas (Anak, Fiksi, Ilmiah, Sains, dll).</p>
-        </div>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Kategori & Label Minat Baca</h1>
         
-        <span class="text-xs text-[#64748B] font-medium px-4 py-2 bg-white rounded-xl border border-[#E2E8F0] shadow-2xs self-start sm:self-auto">
+        <span class="text-xs text-[#64748B] font-medium px-3 py-1.5 bg-white rounded-lg border border-slate-200 self-start sm:self-auto">
             Total: <span class="font-bold text-[#1E293B]">{{ $categories->total() }}</span> Kategori
         </span>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Card 1: Formulir Tambah Kategori -->
-        <div class="card-system p-6 sm:p-7 h-fit">
-            <h2 class="text-base font-bold text-[#1E293B] mb-1">Tambah Kategori Baru</h2>
-            <p class="text-xs text-[#64748B] mb-5">Label kategori baru akan langsung muncul pada filter pencarian aplikasi mobile.</p>
+        <div class="card-system p-5 sm:p-6 h-fit">
+            <h2 class="text-sm font-semibold text-[#1E293B] mb-4">Tambah Kategori Baru</h2>
 
             <form action="{{ route('admin.categories.store') }}" method="POST" class="space-y-4">
                 @csrf

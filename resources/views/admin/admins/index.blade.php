@@ -15,18 +15,14 @@
 }">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <p class="text-[11px] font-bold text-[#0B132B] uppercase tracking-wider mb-1">PENGATURAN AKSES</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] tracking-tight">Kelola Admin & Hak Akses</h1>
-            <p class="text-xs sm:text-sm text-[#64748B] font-normal mt-1">Atur wewenang pengelola platform: Super Admin, Admin Perpustakaan, dan Editor Artikel.</p>
-        </div>
+        <h1 class="text-2xl font-bold text-[#1E293B] tracking-tight">Kelola Admin & Hak Akses</h1>
         
         <!-- Tombol Tambah Admin -->
         <button type="button" 
                 @click="addAdminModalOpen = true"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#1A43BF] hover:bg-[#15379e] text-white text-xs font-bold transition shadow-xs cursor-pointer self-start sm:self-auto">
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1A43BF] hover:bg-[#15379e] text-white text-xs font-semibold transition cursor-pointer self-start sm:self-auto">
             <span class="text-sm font-bold leading-none">+</span>
-            <span>Tambah Pengelola Baru</span>
+            <span>Tambah Pengelola</span>
         </button>
     </div>
 

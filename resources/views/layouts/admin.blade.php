@@ -32,11 +32,11 @@
                         textMuted: '#64748B',
                     },
                     borderRadius: {
-                        'card': '16px',
-                        '2xl': '16px',
+                        'card': '10px',
+                        '2xl': '12px',
                     },
                     boxShadow: {
-                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -2px rgba(0, 0, 0, 0.02)',
+                        'card': '0 1px 2px 0 rgba(15, 23, 42, 0.04)',
                     }
                 }
             }
@@ -48,8 +48,8 @@
             --color-navy: #0B132B;
             --color-blue: #1A43BF;
             --color-primary: #1A43BF;
-            --card-radius: 16px;
-            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+            --card-radius: 10px;
+            --card-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
             --content-max-width: 1160px;
             --page-gutter: 32px;
             --page-scale: .92;
@@ -131,43 +131,51 @@
                     </a>
                 </div>
 
-                <!-- 5 Menu Navigasi Utama dengan Penomoran (01, 02, 03, 04, 05) -->
-                <nav class="px-4 py-5 space-y-1 text-xs font-semibold">
-                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-[#64748B]">MENU UTAMA</p>
-
-                    <!-- 01 Dashboard -->
+                <!-- Menu Navigasi Utama -->
+                <nav class="px-3 py-4 space-y-1 text-xs font-medium">
+                    <!-- Dashboard -->
                     <a href="{{ route('admin.dashboard') }}" 
-                       class="flex items-center gap-3 px-3.5 py-3 rounded-xl transition-all {{ request()->routeIs('admin.dashboard') ? 'bg-[#EBF3FF] text-[#0B132B] font-bold shadow-xs' : 'text-[#1E293B] hover:text-[#0B132B] hover:bg-slate-50' }}">
-                        <span class="w-5 text-xs font-bold {{ request()->routeIs('admin.dashboard') ? 'text-[#1A43BF]' : 'text-[#64748B]' }}">01</span>
-                        <span class="text-xs">Dashboard</span>
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-[#EBF3FF] text-[#1A43BF] font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.dashboard') ? 'text-[#1A43BF]' : 'text-slate-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+                        </svg>
+                        <span>Dashboard</span>
                     </a>
 
-                    <!-- 02 Kelola Buku -->
+                    <!-- Kelola Buku -->
                     <a href="{{ route('admin.books.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-3 rounded-xl transition-all {{ request()->routeIs('admin.books.*') ? 'bg-[#EBF3FF] text-[#0B132B] font-bold shadow-xs' : 'text-[#1E293B] hover:text-[#0B132B] hover:bg-slate-50' }}">
-                        <span class="w-5 text-xs font-bold {{ request()->routeIs('admin.books.*') ? 'text-[#1A43BF]' : 'text-[#64748B]' }}">02</span>
-                        <span class="text-xs">Kelola Buku</span>
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.books.*') ? 'bg-[#EBF3FF] text-[#1A43BF] font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.books.*') ? 'text-[#1A43BF]' : 'text-slate-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                        </svg>
+                        <span>Kelola Buku</span>
                     </a>
 
-                    <!-- 03 Kelola Artikel -->
+                    <!-- Kelola Artikel -->
                     <a href="{{ route('admin.articles.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-3 rounded-xl transition-all {{ request()->routeIs('admin.articles.*') ? 'bg-[#EBF3FF] text-[#0B132B] font-bold shadow-xs' : 'text-[#1E293B] hover:text-[#0B132B] hover:bg-slate-50' }}">
-                        <span class="w-5 text-xs font-bold {{ request()->routeIs('admin.articles.*') ? 'text-[#1A43BF]' : 'text-[#64748B]' }}">03</span>
-                        <span class="text-xs">Kelola Artikel</span>
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.articles.*') ? 'bg-[#EBF3FF] text-[#1A43BF] font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.articles.*') ? 'text-[#1A43BF]' : 'text-slate-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                        <span>Kelola Artikel</span>
                     </a>
 
-                    <!-- 04 Kelola Banner -->
+                    <!-- Kelola Banner -->
                     <a href="{{ route('admin.banners.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-3 rounded-xl transition-all {{ request()->routeIs('admin.banners.*') ? 'bg-[#EBF3FF] text-[#0B132B] font-bold shadow-xs' : 'text-[#1E293B] hover:text-[#0B132B] hover:bg-slate-50' }}">
-                        <span class="w-5 text-xs font-bold {{ request()->routeIs('admin.banners.*') ? 'text-[#1A43BF]' : 'text-[#64748B]' }}">04</span>
-                        <span class="text-xs">Kelola Banner</span>
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.banners.*') ? 'bg-[#EBF3FF] text-[#1A43BF] font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.banners.*') ? 'text-[#1A43BF]' : 'text-slate-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                        </svg>
+                        <span>Kelola Banner</span>
                     </a>
 
-                    <!-- 05 Kelola Ulasan -->
+                    <!-- Kelola Ulasan -->
                     <a href="{{ route('admin.reviews.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-3 rounded-xl transition-all {{ request()->routeIs('admin.reviews.*') ? 'bg-[#EBF3FF] text-[#0B132B] font-bold shadow-xs' : 'text-[#1E293B] hover:text-[#0B132B] hover:bg-slate-50' }}">
-                        <span class="w-5 text-xs font-bold {{ request()->routeIs('admin.reviews.*') ? 'text-[#1A43BF]' : 'text-[#64748B]' }}">05</span>
-                        <span class="text-xs">Kelola Ulasan</span>
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.reviews.*') ? 'bg-[#EBF3FF] text-[#1A43BF] font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                        <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('admin.reviews.*') ? 'text-[#1A43BF]' : 'text-slate-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+                        </svg>
+                        <span>Kelola Ulasan</span>
                     </a>
                 </nav>
             </div>
@@ -259,14 +267,9 @@
             </main>
 
             <!-- Footer Ringkas -->
-            <footer class="bg-white border-t border-[#E2E8F0] py-4 mt-auto">
-                <div class="container-custom flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
-                    <p>
-                        &copy; {{ date('Y') }} <span class="font-bold text-[#1E293B]">EPerpus Cakrawala</span> • Komunitas Literasi Remaja Tambun Selatan.
-                    </p>
-                    <p class="text-[11px]">
-                        Panel Pengelola Ramah Komunitas • Poppins
-                    </p>
+            <footer class="bg-white border-t border-[#E2E8F0] py-3.5 mt-auto">
+                <div class="container-custom text-xs text-[#64748B]">
+                    &copy; {{ date('Y') }} EPerpus Cakrawala
                 </div>
             </footer>
         </div>
@@ -295,7 +298,7 @@
                  x-transition:leave="ease-in duration-200"
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 scale-95"
-                 class="inline-block bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:max-w-md w-full border border-[#E2E8F0] p-6 relative z-10">
+                 class="inline-block bg-white rounded-xl text-left overflow-hidden shadow-lg transform transition-all sm:max-w-md w-full border border-[#E2E8F0] p-6 relative z-10">
                 
                 <div class="flex items-start gap-4">
                     <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
